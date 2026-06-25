@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブロフル 現在の在庫</title>
+    <style>
+        /* 全体のデザイン（ダークテーマでゲームっぽく） */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #e94560;
+            text-align: center;
+            border-bottom: 2px solid #e94560;
+            padding-bottom: 10px;
+        }
+
+        .update-info {
+            color: #a8b2d1;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        /* フルーツを表示するコンテナ */
+        #stock-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* フルーツのカードデザイン */
+        .fruit-card {
+            background-color: #16213e;
+            border: 1px solid #0f3460;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-5px);
+            border-color: #e94560;
+        }
+
+        .fruit-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #0f3460;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        .fruit-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price-beli {
+            color: #4CAF50;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .price-robux {
+            color: #FFC107;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍎 ブロフル 現在の在庫 🍎</h1>
+    <div class="update-info">最終更新: <span id="last-update">取得中...</span></div>
+
+    <div id="stock-container">
+        </div>
+
+    <script>
+        // --- 1. データの準備 ---
+        // 実際にはここで fetch('APIのURL') を使ってリアルタイムデータを取得します。
+        // 今回は動作確認のための仮データ（モック）を用意しています。
+        const currentStock = [
+            { name: "大仏 (Buddha)", beli: "1,200,000", robux: "1,650", icon: "🧘‍♂️" },
+            { name: "ロケット (Rocket)", beli: "5,000", robux: "50", icon: "🚀" },
+            { name: "T-レックス (T-Rex)", beli: "2,700,000", robux: "2,350", icon: "🦖" },
+            { name: "スピン (Spin)", beli: "7,500", robux: "75", icon: "🌪️" }
+        ];
+
+        // --- 2. 画面に表示する関数 ---
+        function displayStock(fruits) {
+            const container = document.getElementById('stock-container');
+            container.innerHTML = ''; // 中身を一度リセット
+
+            fruits.forEach(fruit => {
+                // カード要素を作成
+                const card = document.createElement('div');
+                card.className = 'fruit-card';
+
+                // カードの中身のHTMLを組み立て
+                card.innerHTML = `
+                    <div class="fruit-icon">${fruit.icon}</div>
+                    <div class="fruit-name">${fruit.name}</div>
+                    <div class="price-beli">💵 Beli: ${fruit.beli}</div>
+                    <div class="price-robux">🪙 Robux: ${fruit.robux}</div>
+                `;
+
+                // コンテナに追加
+                container.appendChild(card);
+            });
+
+            // 最終更新時間を現在時刻に設定
+            const now = new Date();
+            document.getElementById('last-update').textContent = now.toLocaleTimeString('ja-JP');
+        }
+
+        // --- 3. アプリ起動時に実行 ---
+        // （本来ならここでAPIからデータを取得し、取得後に displayStock を呼び出します）
+        displayStock(currentStock);
+
+    </script>
+</body>
+</html>
